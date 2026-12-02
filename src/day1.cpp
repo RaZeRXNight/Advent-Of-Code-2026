@@ -72,7 +72,7 @@ void findCommons(std::list<int> rustyIds, std::string order) {
     }
     updateLeaderboardDesc(count, currentID);
   } else if (order == "asc") {
-    int count = 1;
+    int count = 10;
     int currentID = 0;
     for (auto i : rustyIDs) {
       if (currentID != i) {
