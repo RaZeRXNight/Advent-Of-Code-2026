@@ -103,7 +103,7 @@ void displayResults() {
   std::cout << std::format("Total: {}", total) << std::endl;
 }
 
-int dayOneFunc(const char *fileName) {
+void dayOneFunc(const char *fileName) {
   // Exit early if file not found.
   if (!std::filesystem::exists(fileName)) {
     throw(std::format("{} Not Found.", fileName));
@@ -128,6 +128,4 @@ int dayOneFunc(const char *fileName) {
   rustyIDs.reverse();
   findCommons(rustyIDs, "asc");
   displayResults();
-
-  return 0;
 }

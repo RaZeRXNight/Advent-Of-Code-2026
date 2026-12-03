@@ -1,27 +1,32 @@
-#include "./day1.cpp"
+#include "./challenges/day1.cpp"
+#include "./challenges/day2.cpp"
+#include <functional>
 #include <iostream>
+#include <map>
 #include <ostream>
 #include <string>
 
+std::map<std::string, std::function<void(const char *)>> commandMap = {
+    {"dayOne", dayOneFunc}, {"dayTwo", dayTwoHandler}};
+
+int outputHelpMessage() {
+  std::cout << "Program needs args to work."
+            << " Use --help argument." << std::endl;
+  return 1;
+}
+
 int main(int argc, char *argv[]) {
   if (argc == 1) {
-    std::cout << "Program needs args to work."
-              << " Use --help argument." << std::endl;
-    return 1;
+    return outputHelpMessage();
   }
 
   try {
-    std::string firstCommand = "dayOne";
-    if (argc == 3 && argv[1] == firstCommand) {
-
-      dayOneFunc(argv[2]);
+    const char *commandName = argv[1];
+    if (argc == 3 && commandMap.contains(commandName)) {
+      std::function command = commandMap[commandName];
+      command(argv[2]);
     } else {
-      std::cout << std::to_string(argc) << std::endl;
-      std::cout << argv[1] << std::endl;
-      std::cout << argv[2] << std::endl;
-      std::cout << "Invalid Command Entered."
-                << " Use --help argument." << std::endl;
-      return 0;
+      return outputHelpMessage();
     }
     return 0;
   } catch (std::string error) {
